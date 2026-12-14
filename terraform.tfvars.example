@@ -1,0 +1,19 @@
+# Copy this file to terraform.tfvars and edit. terraform.tfvars is git-ignored.
+
+aws_region    = "ap-south-1"
+name          = "ops-server-demo"
+owner         = "ops-team"
+environment   = "non-prod"
+instance_type = "t3.medium" # 2 vCPU, 4 GiB. Use "m6i.large" for 8 GiB
+
+# Leave these out to use the default VPC and the latest Amazon Linux 2023 AMI
+# vpc_id    = "vpc-xxxxxxxx"
+# subnet_id = "subnet-xxxxxxxx"
+# ami_id    = "ami-xxxxxxxx"   # your golden AMI
+# run_bootstrap = false        # set false when the golden AMI already has the tools
+
+# Monthly patching (second Sunday, 02:00)
+enable_patching = true
+patch_group     = "ops-servers"
+patch_schedule  = "cron(0 2 ? * SUN#2 *)"
+patch_timezone  = "Asia/Kolkata"
