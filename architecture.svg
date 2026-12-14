@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="627" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#FF9900"/>
+
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#0f172a">Ops server on AWS EC2, built with Terraform</text>
+  <text x="40" y="94" font-size="17" fill="#475569">One reusable template: same server, same tools, every time</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="40" y="150" width="210" height="170" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="145" y="188" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Terraform</text>
+    <text x="145" y="222" font-size="15" fill="#334155" text-anchor="middle">GitHub repo</text>
+    <text x="145" y="248" font-size="15" fill="#334155" text-anchor="middle">main.tf, variables.tf</text>
+    <text x="145" y="274" font-size="15" fill="#334155" text-anchor="middle">terraform apply</text>
+  </g>
+
+  <g>
+    <rect x="330" y="150" width="230" height="170" rx="12" fill="#fff7ed" stroke="#FF9900" stroke-width="2"/>
+    <text x="445" y="188" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Launch Template</text>
+    <text x="445" y="222" font-size="15" fill="#334155" text-anchor="middle">Amazon Linux 2023 AMI</text>
+    <text x="445" y="246" font-size="15" fill="#334155" text-anchor="middle">30 GB encrypted gp3</text>
+    <text x="445" y="270" font-size="15" fill="#334155" text-anchor="middle">IMDSv2 required</text>
+    <text x="445" y="294" font-size="15" fill="#334155" text-anchor="middle">Bootstrap script (user data)</text>
+  </g>
+
+  <g>
+    <rect x="640" y="150" width="240" height="170" rx="12" fill="#fff7ed" stroke="#FF9900" stroke-width="2"/>
+    <text x="760" y="188" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">EC2 Ops Server</text>
+    <text x="760" y="222" font-size="15" fill="#334155" text-anchor="middle">t3.medium (2 vCPU, 4 GiB)</text>
+    <text x="760" y="246" font-size="15" fill="#334155" text-anchor="middle">Java 17, Python 3, Ansible</text>
+    <text x="760" y="270" font-size="15" fill="#334155" text-anchor="middle">AWS CLI, git, jq, tmux</text>
+    <text x="760" y="294" font-size="15" fill="#334155" text-anchor="middle">No inbound ports open</text>
+  </g>
+
+  <g>
+    <rect x="960" y="150" width="200" height="170" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="1060" y="188" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Engineer</text>
+    <text x="1060" y="222" font-size="15" fill="#334155" text-anchor="middle">SSM Session Manager</text>
+    <text x="1060" y="246" font-size="15" fill="#334155" text-anchor="middle">No SSH keys</text>
+    <text x="1060" y="270" font-size="15" fill="#334155" text-anchor="middle">Access controlled by IAM</text>
+  </g>
+
+  <!-- Row 1 arrows -->
+  <line x1="250" y1="235" x2="326" y2="235" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="235" x2="636" y2="235" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="956" y1="235" x2="884" y2="235" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="288" y="222" font-size="13" fill="#475569" text-anchor="middle">creates</text>
+  <text x="598" y="222" font-size="13" fill="#475569" text-anchor="middle">launches</text>
+  <text x="920" y="222" font-size="13" fill="#475569" text-anchor="middle">connects</text>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="330" y="430" width="230" height="100" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="445" y="468" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">IAM Role</text>
+    <text x="445" y="496" font-size="15" fill="#334155" text-anchor="middle">SSM + CloudWatch agent</text>
+    <text x="445" y="516" font-size="15" fill="#334155" text-anchor="middle">(AWS managed policies)</text>
+  </g>
+
+  <g>
+    <rect x="640" y="430" width="240" height="100" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="760" y="468" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">CloudWatch agent</text>
+    <text x="760" y="496" font-size="15" fill="#334155" text-anchor="middle">Memory and disk metrics</text>
+    <text x="760" y="516" font-size="15" fill="#334155" text-anchor="middle">(not collected by default)</text>
+  </g>
+
+  <g>
+    <rect x="960" y="430" width="200" height="100" rx="12" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+    <text x="1060" y="468" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Patch Manager</text>
+    <text x="1060" y="496" font-size="15" fill="#334155" text-anchor="middle">Monthly security</text>
+    <text x="1060" y="516" font-size="15" fill="#334155" text-anchor="middle">patch window</text>
+  </g>
+
+  <!-- Row 2 arrows up to EC2 -->
+  <path d="M445,430 V380 H690 V324" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="760" y1="430" x2="760" y2="324" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M1060,430 V380 H830 V324" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Footer -->
+  <text x="40" y="590" font-size="15" fill="#64748b">Terraform  •  AWS EC2  •  Systems Manager  •  Amazon Linux 2023</text>
+  <text x="1160" y="590" font-size="15" fill="#64748b" text-anchor="end">Rebuild the AMI after each patch cycle</text>
+</svg>
